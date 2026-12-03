@@ -1,0 +1,51 @@
+# Dependabot wie in den übrigen Miragon-Repos: Minor und Patch kommen gebündelt je
+# Ökosystem, jede Major als eigener PR. Security-Updates kommen sofort, der Cooldown
+# gilt nur für Versions-Updates.
+version: 2
+updates:
+  # npm: der Workspace mit allen Clients. Laufzeit-Abhängigkeiten als fix, damit
+  # release-please sie in den nächsten Release nimmt, Dev-Abhängigkeiten als chore.
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    labels:
+      - "dependencies"
+    open-pull-requests-limit: 10
+    commit-message:
+      prefix: "fix"
+      prefix-development: "chore"
+      include: "scope"
+    cooldown:
+      default-days: 5
+      semver-major-days: 14
+      semver-minor-days: 5
+      semver-patch-days: 3
+    groups:
+      npm-minor-patch:
+        applies-to: version-updates
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
+      npm-security:
+        applies-to: security-updates
+        patterns: ["*"]
+
+  # GitHub Actions: durch die CI abgesichert, alles in einem PR. Monatlich, Workflows ändern sich selten.
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+    labels:
+      - "dependencies"
+    commit-message:
+      prefix: "chore"
+      include: "scope"
+    cooldown:
+      default-days: 5
+    groups:
+      github-actions:
+        applies-to: version-updates
+        patterns: ["*"]
+      github-actions-security:
+        applies-to: security-updates
+        patterns: ["*"]
