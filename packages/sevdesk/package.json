@@ -29,7 +29,7 @@
     "generate": "openapi-ts && node scripts/postprocess-zod.mjs"
   },
   "dependencies": {
-    "zod": "^4.3.6"
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@hey-api/openapi-ts": "0.94.5",
